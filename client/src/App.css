@@ -51,6 +51,61 @@ section h2 {
   text-align: center;
 }
 
+/* Debt Cards */
+.debt-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+}
+
+.debt-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.debt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.debt-card-header h3 {
+  margin: 0;
+  color: #213547;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.remove-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.remove-btn:hover {
+  background: #ff5252;
+}
+
+.debt-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
 /* Financial Info */
 .financial-inputs {
   display: grid;
@@ -175,6 +230,93 @@ section h2 {
 .results-section {
   background: white;
   border: 1px solid #e0e0e0;
+}
+
+.schedule-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.summary-label {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #213547;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.payment-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.payment-schedule-table th {
+  background: #213547;
+  color: white;
+  padding: 1rem 0.75rem;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #1a2332;
+}
+
+.payment-schedule-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: top;
+}
+
+.month-cell {
+  font-weight: 600;
+  background: #f8f9fa;
+  color: #213547;
+}
+
+.payment-cell {
+  text-align: center;
+}
+
+.payment-cell.paid-off {
+  background: #e8f5e8;
+}
+
+.payment-amount {
+  font-weight: 600;
+  color: #213547;
+  margin-bottom: 0.25rem;
+}
+
+.remaining-balance {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.paid-off-indicator {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #28a745;
+  text-transform: uppercase;
 }
 
 @media (max-width: 768px) {

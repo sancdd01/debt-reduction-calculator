@@ -13,7 +13,7 @@ app.use(express.json());
 const calculator = new DebtCalculator();
 
 // Basic health check endpoint
-app.get('/api/health', (req, res) => {
+app.get('/api/health', (_req, res) => {
   res.json({ status: 'OK', message: 'Debt Calculator API is running' });
 });
 

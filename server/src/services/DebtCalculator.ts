@@ -1,5 +1,4 @@
-import { Debt } from '../types/debt.types';
-import { PaymentScheduleResponse, MonthlySchedule, PaymentEntry } from '../types/api.types';
+import { Debt, PaymentScheduleResponse, MonthlySchedule, PaymentEntry } from '../types/api.types';
 
 export class DebtCalculator {
   calculateSnowball(debts: Debt[], extraPayment: number): PaymentScheduleResponse {
@@ -27,14 +26,11 @@ export class DebtCalculator {
     let totalInterestPaid = 0;
     let totalAmountPaid = 0;
 
-    // Safety check to prevent infinite loops
-    const maxMonths = 600; // 50 years max
-
-    while (workingDebts.some(debt => debt.balance > 0.01) && month < maxMonths) {
+    while (workingDebts.some(debt => debt.balance > 0)) {
       month++;
       const monthName = this.getMonthName(month);
       
-      // Apply interest to all debts with remaining balance
+      // Apply interest first
       workingDebts.forEach(debt => {
         if (debt.balance > 0) {
           const monthlyInterest = debt.balance * (debt.interestRate / 12 / 100);
@@ -52,13 +48,18 @@ export class DebtCalculator {
       });
 
       totalAmountPaid += monthlyPayments.reduce((sum, p) => sum + p.amount, 0);
+
+      // Safety check to prevent infinite loops
+      if (month > 600) { // 50 years max
+        break;
+      }
     }
 
     return {
       schedule,
-      totalInterestPaid: Math.round(totalInterestPaid * 100) / 100,
+      totalInterestPaid,
       payoffTimeMonths: month,
-      totalAmountPaid: Math.round(totalAmountPaid * 100) / 100
+      totalAmountPaid
     };
   }
 
@@ -66,11 +67,9 @@ export class DebtCalculator {
     const payments: PaymentEntry[] = [];
     let remainingExtra = extraPayment;
 
-    // Find target debt (first with balance > 0)
-    const targetDebt = debts.find(debt => debt.balance > 0.01);
-    
+    // Process debts in order (already sorted by method)
     for (const debt of debts) {
-      if (debt.balance <= 0.01) {
+      if (debt.balance <= 0) {
         payments.push({
           debtId: debt.id,
           amount: 0,
@@ -79,28 +78,28 @@ export class DebtCalculator {
         continue;
       }
 
+      // Start with minimum payment
       let paymentAmount = debt.minimumPayment;
       
-      // Add extra payment to target debt
-      if (debt.id === targetDebt?.id) {
+      // Add any remaining extra payment to this debt
+      if (remainingExtra > 0) {
         paymentAmount += remainingExtra;
-        remainingExtra = 0;
+        remainingExtra = 0; // Use all remaining extra payment
       }
 
-      // Don't overpay
+      // Don't overpay - cap payment at remaining balance
       const actualPayment = Math.min(paymentAmount, debt.balance);
       debt.balance -= actualPayment;
 
-      // If debt is paid off and we had extra payment allocated, roll it over
-      if (debt.balance <= 0.01 && paymentAmount > actualPayment) {
+      // If we overpaid (debt is fully paid), add the overpayment back to extra for next debt
+      if (paymentAmount > actualPayment) {
         remainingExtra += (paymentAmount - actualPayment);
-        debt.balance = 0; // Clean up small amounts
       }
 
       payments.push({
         debtId: debt.id,
-        amount: Math.round(actualPayment * 100) / 100,
-        remainingBalance: Math.max(0, Math.round(debt.balance * 100) / 100)
+        amount: actualPayment,
+        remainingBalance: Math.max(0, debt.balance)
       });
     }
 

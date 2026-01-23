@@ -199,5 +199,3 @@ Calculate debt payoff schedule using specified method.
 ```
 
 ---
-
-Built with ❤️ using modern web technologies
